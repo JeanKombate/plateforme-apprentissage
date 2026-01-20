@@ -19,7 +19,7 @@ const AppConfig = {
      * Configuration de l'API
      */
     api: {
-        baseURL: process.env.API_URL || 'http://localhost:5000/api',
+        baseURL: 'http://localhost:5000/api',
         timeout: 30000, // 30 secondes
         endpoints: {
             // Authentification
@@ -364,12 +364,12 @@ const AppConfig = {
         providers: {
             stripe: {
                 enabled: true,
-                publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || 'pk_test_...',
+                publishableKey: 'pk_test_...',
                 currency: 'EUR'
             },
             paypal: {
                 enabled: false,
-                clientId: process.env.PAYPAL_CLIENT_ID || ''
+                clientId: ''
             }
         },
         // Garantie de remboursement
@@ -474,7 +474,14 @@ Object.freeze(AppConfig.trial);
 Object.freeze(AppConfig.validation);
 Object.freeze(AppConfig.messages);
 
-// Export pour utilisation
+// Export pour utilisation dans le navigateur (sans module bundler)
+if (typeof window !== 'undefined') {
+    window.AppConfig = AppConfig;
+}
+
+// Export pour modules
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = AppConfig;
 }
+
+export default AppConfig;

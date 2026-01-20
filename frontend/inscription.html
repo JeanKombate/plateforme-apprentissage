@@ -795,6 +795,7 @@
             <li><a href="tarifs.html"><i class="fas fa-tags"></i> Tarifs</a></li>
             <li><a href="fonctionnement.html"><i class="fas fa-info-circle"></i> Fonctionnement</a></li>
             <li><a href="inscription.html" class="active"><i class="fas fa-user-plus"></i> Inscription</a></li>
+            <li><a href="connexion.html"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
         </ul>
     </div>
 
@@ -1469,51 +1470,53 @@
 
            // Dans inscription.html, remplacez juste la fonction submitForm
         async function submitForm() {
+            const API_URL = 'http://localhost:5000/api';
             const submitBtn = document.getElementById('submitBtn');
             
-            // Ajouter l'état de chargement
             submitBtn.classList.add('btn-loading');
             submitBtn.disabled = true;
             submitBtn.textContent = 'Inscription en cours...';
 
-            // Récupérer les données
             const formData = {
                 first_name: document.getElementById('prenom').value,
                 last_name: document.getElementById('nom').value,
                 email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
                 phone: document.getElementById('telephone').value,
                 course_id: document.getElementById('formation').value,
                 plan_type: document.querySelector('input[name="plan"]:checked').value,
-                trial: true  // Essai gratuit
+                trial: true
             };
             
             try {
-                // Utiliser VOTRE ApiService
-                const result = await apiService.requestTrial(formData);
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
                 
                 if (result.success) {
-                    // Sauvegarder les données utilisateur
-                    localStorage.setItem(
-                        AppConfig.storage.keys.userProfile,
-                        JSON.stringify(result.user)
-                    );
+                    localStorage.setItem('eduverse_auth_token', result.token);
+                    localStorage.setItem('eduverse_user_profile', JSON.stringify(result.user));
                     
-                    // Afficher le message de succès
                     document.querySelector('[data-section="4"]').style.display = 'none';
                     document.getElementById('successMessage').classList.add('active');
                     
-                    // Rediriger après 5 secondes
                     setTimeout(() => {
                         window.location.href = 'index.html';
                     }, 5000);
                 } else {
                     alert(`Erreur: ${result.error}`);
+                    submitBtn.classList.remove('btn-loading');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Confirmer Mon Inscription';
                 }
             } catch (error) {
                 console.error('Erreur:', error);
                 alert('Une erreur est survenue lors de l\'inscription');
 
-                // Retirer l'état de chargement
                 submitBtn.classList.remove('btn-loading');
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Confirmer Mon Inscription';
