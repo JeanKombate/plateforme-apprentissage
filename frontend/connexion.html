@@ -4,40 +4,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Connectez-vous à votre compte Eduverse Academy">
-    <title>Eduverse Academy - Connexion</title>
+    <meta name="description" content="Connectez-vous à votre compte EduVerse">
+    <title>EduVerse - Connexion</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/auth-navbar.css">
     <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --error: #ef4444;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --gray-900: #111827;
+            --gray-800: #1f2937;
+            --gray-700: #374151;
+            --gray-600: #4b5563;
+            --gray-500: #6b7280;
+            --gray-400: #9ca3af;
+            --gray-300: #d1d5db;
+            --gray-200: #e5e7eb;
+            --gray-100: #f3f4f6;
+            --gray-50: #f9fafb;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-hero: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 0%, transparent 40%),
-                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 40%);
-            pointer-events: none;
         }
 
         .navbar {
@@ -45,57 +70,128 @@
             top: 0;
             left: 0;
             right: 0;
-            background: rgba(26, 32, 44, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 15px 6%;
+            z-index: 1000;
+            padding: 1rem 5%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            z-index: 2000;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 12px;
-            color: #fff;
             text-decoration: none;
-            font-size: 24px;
-            font-weight: 700;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            transition: all 0.3s ease;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+            box-shadow: var(--shadow-lg);
             transition: transform 0.3s ease;
         }
 
-        .logo:hover {
-            transform: scale(1.05);
+        .logo:hover .logo-icon {
+            transform: rotate(-10deg) scale(1.1);
         }
 
-        .logo i {
-            font-size: 32px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            padding: 0.625rem 1.25rem;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        .nav-auth {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-login-nav {
+            color: var(--gray-700);
+            text-decoration: none;
+            padding: 0.625rem 1.25rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login-nav:hover {
+            background: var(--gray-100);
+        }
+
+        .btn-signup {
+            background: var(--gradient-1);
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.75rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), 0 0 30px rgba(99, 102, 241, 0.4);
         }
 
         .menu-toggle {
-            display: flex;
+            display: none;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
             cursor: pointer;
-            z-index: 2001;
+            padding: 10px;
+            z-index: 1001;
         }
 
         .menu-toggle span {
-            width: 30px;
+            width: 28px;
             height: 3px;
-            background: #fff;
+            background: var(--gray-800);
             border-radius: 3px;
             transition: all 0.3s ease;
         }
 
         .menu-toggle.active span:nth-child(1) {
-            transform: rotate(45deg) translate(8px, 8px);
+            transform: rotate(45deg) translate(6px, 6px);
         }
 
         .menu-toggle.active span:nth-child(2) {
@@ -103,161 +199,170 @@
         }
 
         .menu-toggle.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -6px);
+            transform: rotate(-45deg) translate(7px, -7px);
         }
 
-        .nav-menu {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            height: 100vh;
-            width: 300px;
-            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
-            padding: 80px 30px 30px;
-            transition: right 0.4s ease;
-            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
-            z-index: 1999;
-        }
-
-        .nav-menu.active {
-            right: 0;
-        }
-
-        .nav-menu ul {
-            list-style: none;
-        }
-
-        .nav-menu ul li {
-            margin-bottom: 10px;
-        }
-
-        .nav-menu ul li a {
-            display: block;
-            color: #fff;
-            text-decoration: none;
-            padding: 15px 20px;
-            font-size: 16px;
-            font-weight: 500;
-            border-radius: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .nav-menu ul li a:hover,
-        .nav-menu ul li a.active {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            transform: translateX(5px);
-        }
-
-        .nav-menu ul li a i {
-            margin-right: 10px;
-            width: 20px;
-        }
-
-        .menu-overlay {
+        .mobile-menu {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-hero);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
             opacity: 0;
             visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 1998;
+            transition: all 0.4s ease;
         }
 
-        .menu-overlay.active {
+        .mobile-menu.active {
             opacity: 1;
             visibility: visible;
         }
 
-        .login-container {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 100px 20px 40px;
-            position: relative;
-            z-index: 1;
+        .mobile-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 16px 32px;
+            transition: all 0.3s ease;
         }
 
-        .login-box {
-            background: rgba(255, 255, 255, 0.98);
-            padding: 50px 45px;
-            border-radius: 24px;
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
-            width: 100%;
-            max-width: 460px;
-            animation: slideUp 0.6s ease;
+        .mobile-menu a:hover {
+            color: var(--accent);
+        }
+
+        .page-header {
+            padding: 160px 5% 80px;
+            background: var(--gradient-hero);
             position: relative;
+            text-align: center;
             overflow: hidden;
         }
 
-        .login-box::before {
+        .page-header::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 5px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.2) 0%, transparent 40%);
         }
 
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            color: white;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .page-header p {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        .login-section {
+            padding: 80px 5%;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            max-width: 480px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: var(--shadow-xl);
         }
 
         .login-header {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 32px;
         }
 
-        .login-header .icon-circle {
+        .login-icon {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 50%;
+            background: var(--gradient-1);
+            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 2rem;
+            color: white;
             margin: 0 auto 20px;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
         }
 
-        .login-header .icon-circle i {
-            font-size: 36px;
-            color: #fff;
-        }
-
-        .login-box h2 {
-            font-size: 28px;
-            color: #2d3748;
+        .login-header h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
             margin-bottom: 8px;
         }
 
-        .login-box .subtitle {
-            color: #718096;
-            font-size: 15px;
+        .login-header p {
+            color: var(--gray-500);
+            font-size: 0.9375rem;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            margin-bottom: 24px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert.show {
+            display: flex;
+        }
+
+        .alert.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .alert.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
         }
 
         .form-group {
-            margin-bottom: 25px;
-            position: relative;
+            margin-bottom: 24px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 8px;
-            color: #2d3748;
+            font-size: 0.875rem;
             font-weight: 600;
-            font-size: 14px;
+            color: var(--gray-700);
+            margin-bottom: 8px;
         }
 
         .input-wrapper {
@@ -266,34 +371,35 @@
 
         .form-group input {
             width: 100%;
-            padding: 16px 18px;
-            padding-left: 50px;
-            border: 2px solid #e2e8f0;
+            padding: 14px 18px;
+            padding-left: 48px;
+            border: 2px solid var(--gray-200);
             border-radius: 12px;
-            font-size: 15px;
+            font-size: 1rem;
+            font-family: inherit;
             transition: all 0.3s ease;
-            background: #f8fafc;
+            background: var(--gray-50);
         }
 
         .form-group input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
-            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            background: var(--white);
         }
 
-        .input-wrapper i {
+        .input-wrapper i.input-icon {
             position: absolute;
             left: 18px;
             top: 50%;
             transform: translateY(-50%);
-            color: #a0aec0;
-            font-size: 18px;
+            color: var(--gray-400);
+            font-size: 1rem;
             transition: color 0.3s ease;
         }
 
-        .form-group input:focus + i {
-            color: #667eea;
+        .form-group input:focus ~ i.input-icon {
+            color: var(--primary);
         }
 
         .toggle-password {
@@ -301,22 +407,22 @@
             right: 18px;
             top: 50%;
             transform: translateY(-50%);
-            color: #a0aec0;
+            color: var(--gray-400);
             cursor: pointer;
-            font-size: 18px;
+            font-size: 1rem;
             transition: color 0.3s ease;
         }
 
         .toggle-password:hover {
-            color: #667eea;
+            color: var(--primary);
         }
 
         .form-options {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            font-size: 14px;
+            margin-bottom: 24px;
+            font-size: 0.875rem;
         }
 
         .remember-me {
@@ -324,38 +430,39 @@
             align-items: center;
             gap: 10px;
             cursor: pointer;
-            color: #4a5568;
+            color: var(--gray-600);
         }
 
         .remember-me input[type="checkbox"] {
             width: 18px;
             height: 18px;
-            accent-color: #667eea;
+            accent-color: var(--primary);
         }
 
         .forgot-password {
-            color: #667eea;
+            color: var(--primary);
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s ease;
         }
 
         .forgot-password:hover {
-            color: #764ba2;
+            color: var(--primary-dark);
             text-decoration: underline;
         }
 
         .btn-login {
             width: 100%;
             padding: 16px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
+            background: var(--gradient-1);
+            color: white;
             border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
+            font-family: inherit;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -364,7 +471,7 @@
 
         .btn-login:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
         }
 
         .btn-login:disabled {
@@ -397,9 +504,9 @@
         .divider {
             display: flex;
             align-items: center;
-            margin: 30px 0;
-            color: #a0aec0;
-            font-size: 14px;
+            margin: 32px 0;
+            color: var(--gray-400);
+            font-size: 0.875rem;
         }
 
         .divider::before,
@@ -407,128 +514,123 @@
             content: '';
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+            background: var(--gray-200);
         }
 
         .divider span {
-            padding: 0 15px;
+            padding: 0 16px;
         }
 
         .register-link {
             text-align: center;
-            color: #4a5568;
-            font-size: 15px;
+            color: var(--gray-600);
+            font-size: 0.9375rem;
         }
 
         .register-link a {
-            color: #667eea;
+            color: var(--primary);
             text-decoration: none;
             font-weight: 600;
             transition: color 0.3s ease;
         }
 
         .register-link a:hover {
-            color: #764ba2;
+            color: var(--primary-dark);
             text-decoration: underline;
-        }
-
-        .alert {
-            padding: 14px 18px;
-            border-radius: 10px;
-            font-size: 14px;
-            margin-bottom: 20px;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .alert.show {
-            display: flex;
-        }
-
-        .alert.error {
-            background: #fed7d7;
-            color: #c53030;
-            border-left: 4px solid #f56565;
-        }
-
-        .alert.success {
-            background: #c6f6d5;
-            color: #276749;
-            border-left: 4px solid #48bb78;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .footer {
-            background: rgba(0, 0, 0, 0.2);
-            color: #fff;
-            padding: 25px;
-            text-align: center;
-            font-size: 14px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer a {
-            color: #ffd700;
-            text-decoration: none;
-            transition: opacity 0.3s;
-        }
-
-        .footer a:hover {
-            opacity: 0.8;
         }
 
         .features-mini {
             display: flex;
             justify-content: center;
-            gap: 30px;
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 1px solid #e2e8f0;
+            gap: 24px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--gray-200);
         }
 
         .feature-item {
             display: flex;
             align-items: center;
             gap: 8px;
-            color: #718096;
-            font-size: 13px;
+            color: var(--gray-500);
+            font-size: 0.8125rem;
         }
 
         .feature-item i {
-            color: #48bb78;
+            color: var(--success);
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 32px 5%;
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--gray-400);
+            font-size: 0.875rem;
+        }
+
+        .footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links, .nav-auth {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
         }
 
         @media (max-width: 768px) {
-            .login-box {
-                padding: 40px 25px;
+            .page-header {
+                padding: 140px 5% 60px;
             }
 
-            .nav-menu {
-                width: 100%;
+            .login-container {
+                padding: 32px 24px;
             }
 
             .features-mini {
                 flex-direction: column;
                 align-items: center;
-                gap: 15px;
+                gap: 12px;
             }
         }
     </style>
 </head>
 
 <body>
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <a href="index.html" class="logo">
-            <i class="fas fa-laptop-code"></i>
-            <span>Eduverse Academy</span>
+            <div class="logo-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <span>EduVerse</span>
         </a>
+
+        <div class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="formations.html">Formations</a>
+            <a href="tarifs.html">Tarifs</a>
+            <a href="fonctionnement.html">Comment ça marche</a>
+        </div>
+
+        <div class="nav-auth">
+            <a href="connexion.html" class="btn-login-nav active">Connexion</a>
+            <a href="inscription.html" class="btn-signup">S'inscrire gratuitement</a>
+        </div>
+
         <div class="menu-toggle" id="menuToggle">
             <span></span>
             <span></span>
@@ -536,26 +638,30 @@
         </div>
     </nav>
 
-    <div class="menu-overlay" id="menuOverlay"></div>
-    <div class="nav-menu" id="navMenu">
-        <ul>
-            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
-            <li><a href="formations.html"><i class="fas fa-graduation-cap"></i> Formations</a></li>
-            <li><a href="tarifs.html"><i class="fas fa-tags"></i> Tarifs</a></li>
-            <li><a href="fonctionnement.html"><i class="fas fa-info-circle"></i> Fonctionnement</a></li>
-            <li><a href="inscription.html"><i class="fas fa-user-plus"></i> Inscription</a></li>
-            <li><a href="connexion.html" class="active"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
-        </ul>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Accueil</a>
+        <a href="formations.html">Formations</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="fonctionnement.html">Comment ça marche</a>
+        <a href="connexion.html">Connexion</a>
+        <a href="inscription.html">S'inscrire</a>
     </div>
 
-    <div class="login-container">
-        <div class="login-box">
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>Bon Retour !</h1>
+            <p>Connectez-vous pour accéder à vos formations et continuer votre apprentissage.</p>
+        </div>
+    </section>
+
+    <section class="login-section">
+        <div class="login-container">
             <div class="login-header">
-                <div class="icon-circle">
+                <div class="login-icon">
                     <i class="fas fa-user-graduate"></i>
                 </div>
-                <h2>Bon retour!</h2>
-                <p class="subtitle">Connectez-vous pour acceder à vos formations</p>
+                <h2>Connexion</h2>
+                <p>Accédez à votre espace personnel</p>
             </div>
 
             <div class="alert error" id="errorMessage">
@@ -572,7 +678,7 @@
                     <label for="email">Adresse email</label>
                     <div class="input-wrapper">
                         <input type="email" id="email" name="email" placeholder="votre@email.com" required>
-                        <i class="fas fa-envelope"></i>
+                        <i class="fas fa-envelope input-icon"></i>
                     </div>
                 </div>
 
@@ -580,7 +686,7 @@
                     <label for="password">Mot de passe</label>
                     <div class="input-wrapper">
                         <input type="password" id="password" name="password" placeholder="Votre mot de passe" required>
-                        <i class="fas fa-lock"></i>
+                        <i class="fas fa-lock input-icon"></i>
                         <span class="toggle-password" id="togglePassword">
                             <i class="fas fa-eye"></i>
                         </span>
@@ -592,7 +698,7 @@
                         <input type="checkbox" id="remember">
                         <span>Se souvenir de moi</span>
                     </label>
-                    <a href="#" class="forgot-password">Mot de passe oublié?</a>
+                    <a href="#" class="forgot-password">Mot de passe oublié ?</a>
                 </div>
 
                 <button type="submit" class="btn-login" id="loginBtn">
@@ -606,7 +712,7 @@
             </div>
 
             <p class="register-link">
-                Pas encore de compte? <a href="inscription.html">Inscrivez-vous gratuitement</a>
+                Pas encore de compte ? <a href="inscription.html">Inscrivez-vous gratuitement</a>
             </p>
 
             <div class="features-mini">
@@ -624,32 +730,29 @@
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <footer class="footer">
-        <p>Eduverse Academy - <a href="index.html">Retour à l'accueil</a> | <a href="inscription.html">S'inscrire</a></p>
+        <p>© 2026 EduVerse. <a href="index.html">Retour à l'accueil</a> | <a href="inscription.html">S'inscrire</a></p>
     </footer>
 
     <script>
         const API_URL = 'http://localhost:5000/api';
 
         const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
-        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileMenu = document.getElementById('mobileMenu');
 
-        function toggleMenu() {
+        menuToggle.addEventListener('click', () => {
             menuToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-            menuOverlay.classList.toggle('active');
-            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
-        }
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
 
-        menuToggle.addEventListener('click', toggleMenu);
-        menuOverlay.addEventListener('click', toggleMenu);
-
-        document.querySelectorAll('.nav-menu a').forEach(link => {
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
             link.addEventListener('click', () => {
-                if (navMenu.classList.contains('active')) toggleMenu();
+                menuToggle.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
             });
         });
 
@@ -742,6 +845,7 @@
             } catch(e) {}
         }
     </script>
+    <script src="js/auth-navbar.js"></script>
 </body>
 
 </html>
