@@ -1,2 +1,6 @@
 # models/__init__.py
-from .user import db, User, Course, Subscription
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+from .user import User, Course, Subscription
