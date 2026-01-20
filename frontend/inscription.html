@@ -1418,6 +1418,10 @@
                     document.getElementById('successMessage').classList.add('active');
                     document.querySelector('.steps-indicator').style.display = 'none';
                     document.querySelector('.tarifs-link').style.display = 'none';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
                 } else {
                     alert(`Erreur: ${result.error}`);
                     submitBtn.disabled = false;
