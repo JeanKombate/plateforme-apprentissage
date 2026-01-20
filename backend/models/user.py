@@ -14,6 +14,8 @@ class User(db.Model):
     phone = db.Column(db.String(20))
     role = db.Column(db.String(20), default='student')
     is_trial = db.Column(db.Boolean, default=True)
+    course_id = db.Column(db.String(50))
+    plan_type = db.Column(db.String(20), default='mensuel')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     def set_password(self, password):
@@ -31,6 +33,8 @@ class User(db.Model):
             'phone': self.phone,
             'role': self.role,
             'is_trial': self.is_trial,
+            'course_id': self.course_id,
+            'plan_type': self.plan_type,
             'created_at': self.created_at.isoformat() if self.created_at else None
         }
 

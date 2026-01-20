@@ -876,12 +876,13 @@
         }
 
         const formations = {
-            'dev-web': { title: 'Développement Web Complet', icon: 'fa-code', desc: 'HTML, CSS, JavaScript, React, Node.js et plus encore.' },
-            'data-science': { title: 'Data Science & IA', icon: 'fa-brain', desc: 'Python, Machine Learning, Deep Learning, analyse de données.' },
-            'marketing-digital': { title: 'Marketing Digital', icon: 'fa-bullhorn', desc: 'SEO, réseaux sociaux, publicité en ligne, analytics.' },
-            'design-ux': { title: 'Design UX/UI', icon: 'fa-palette', desc: 'Figma, principes UX, prototypage, design system.' },
-            'mobile-dev': { title: 'Développement Mobile', icon: 'fa-mobile-alt', desc: 'React Native, Flutter, iOS, Android.' },
-            'cybersecurity': { title: 'Cybersécurité', icon: 'fa-shield-alt', desc: 'Sécurité des réseaux, ethical hacking, cryptographie.' }
+            'web': { title: 'Développement Web Full Stack', icon: 'fa-code', desc: 'HTML, CSS, JavaScript, React, Node.js et plus encore.' },
+            'data': { title: 'Data Science & IA', icon: 'fa-brain', desc: 'Python, Machine Learning, Deep Learning, analyse de données.' },
+            'marketing': { title: 'Marketing Digital', icon: 'fa-bullhorn', desc: 'SEO, réseaux sociaux, publicité en ligne, analytics.' },
+            'uiux': { title: 'Design UX/UI', icon: 'fa-palette', desc: 'Figma, principes UX, prototypage, design system.' },
+            'mobile': { title: 'Développement Mobile', icon: 'fa-mobile-alt', desc: 'React Native, Flutter, iOS, Android.' },
+            'cyber': { title: 'Cybersécurité', icon: 'fa-shield-alt', desc: 'Sécurité des réseaux, ethical hacking, cryptographie.' },
+            'devops': { title: 'DevOps & Cloud', icon: 'fa-cloud', desc: 'Docker, Kubernetes, AWS, CI/CD.' }
         };
 
         const plans = {
@@ -898,7 +899,7 @@
                 
                 const courseId = user.course_id;
                 const planType = user.plan_type || 'mensuel';
-                const isTrial = user.trial === true || user.trial === 'true';
+                const isTrial = user.is_trial === true || user.is_trial === 'true' || user.trial === true || user.trial === 'true';
                 
                 if (courseId && formations[courseId]) {
                     const formation = formations[courseId];

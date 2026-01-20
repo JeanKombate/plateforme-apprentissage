@@ -36,14 +36,36 @@ def register():
     if not email or not password:
         return jsonify({'success': False, 'error': 'Email et mot de passe requis'}), 400
     
-    if User.query.filter_by(email=email).first():
-        return jsonify({'success': False, 'error': 'Cet email est déjà utilisé'}), 400
+    existing_user = User.query.filter_by(email=email).first()
+    
+    if existing_user:
+        existing_user.first_name = data.get('first_name', existing_user.first_name)
+        existing_user.last_name = data.get('last_name', existing_user.last_name)
+        existing_user.phone = data.get('phone', existing_user.phone)
+        existing_user.course_id = data.get('course_id', existing_user.course_id)
+        existing_user.plan_type = data.get('plan_type', existing_user.plan_type)
+        existing_user.is_trial = data.get('trial', True)
+        existing_user.set_password(password)
+        
+        try:
+            db.session.commit()
+            return jsonify({
+                'success': True,
+                'message': 'Compte mis à jour!',
+                'token': f'token-{existing_user.id}-{int(datetime.now().timestamp())}',
+                'user': existing_user.to_dict()
+            }), 200
+        except Exception as e:
+            db.session.rollback()
+            return jsonify({'success': False, 'error': str(e)}), 500
     
     user = User(
         email=email,
         first_name=data.get('first_name', ''),
         last_name=data.get('last_name', ''),
         phone=data.get('phone', ''),
+        course_id=data.get('course_id', ''),
+        plan_type=data.get('plan_type', 'mensuel'),
         is_trial=data.get('trial', True)
     )
     user.set_password(password)
