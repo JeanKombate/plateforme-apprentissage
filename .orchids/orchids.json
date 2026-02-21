@@ -1,8 +1,0 @@
-{
-  "projectId": "b7fb53cb-a59f-4103-a011-e1c2041051a9",
-  "createdAt": 1737340000000,
-  "startupCommands": [
-    "pip install Flask Flask-Cors Flask-SQLAlchemy Flask-Migrate PyMySQL; cd backend; python app.py",
-    "cd frontend; python -m http.server 3000"
-  ]
-}
